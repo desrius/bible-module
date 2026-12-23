@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "imantas-bible",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "AUTH_URL": "https://auth.imantas.de"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "imantas-bible",
+      "database_id": "79048c95-2f74-4e02-9786-a524d8b57ccd",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
