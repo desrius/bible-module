@@ -1,5 +1,4 @@
-import { HomeLink } from "@desrius/app-shell";
-import { apps } from "@desrius/platform-client";
+import { AppHeader } from "@desrius/app-shell";
 import type { AuthSession } from "@desrius/auth-client";
 import { useCallback, useEffect, useState } from "react";
 import type { Book, Chapter, Fragment, Translation } from "../shared/types";
@@ -288,21 +287,14 @@ export function App() {
 
   return (
     <div className="imantas-app-shell">
-      <header className="imantas-app-header">
-        <HomeLink />
-        <strong>{t.title}</strong>
-        <label className="imantas-app-switcher">
-          <span className="imantas-sr-only">{t.switcher}</span>
-          <select aria-label={t.switcher} value="" onChange={(event) => {
-            const target = apps.find((item) => item.id === event.target.value);
-            if (target) window.location.assign(target.url);
-          }}>
-            <option value="">{t.title}</option>
-            {apps.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}
-          </select>
-        </label>
-        {session ? <button disabled={!online} onClick={() => void signOut().catch((reason: unknown) => { console.error(reason); setAccountError(nav.accountError); })}>{nav.signOut}</button> : online && <a href={auth.loginUrl()}>{nav.signIn}</a>}
-      </header>
+      <AppHeader
+        appId="bible"
+        appName={t.title}
+        accountName={session?.user.name}
+        accountAction={session
+          ? <button disabled={!online} onClick={() => void signOut().catch((reason: unknown) => { console.error(reason); setAccountError(nav.accountError); })}>{nav.signOut}</button>
+          : online && <a href={auth.loginUrl()}>{nav.signIn}</a>}
+      />
       <main className="reader">
         <div className="intro"><div><p className="eyebrow">IMANTAS</p><h1>{t.title}</h1><p>{t.intro}</p></div>
           <label>{t.language}<select value={locale} onChange={(e) => setLocale(e.target.value as Locale)}><option value="de">Deutsch</option><option value="en">English</option><option value="lt">Lietuvių</option></select></label>
